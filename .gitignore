@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+
+# Datasets
+data/raw/
+data/processed/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter notebook cache
+.ipynb_checkpoints/
+
+# Trained models
+*.pkl
+*.joblib
+
+# Secret keys and credentials
+.env
+.env.*
+
+# Log files
+*.log
