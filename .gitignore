@@ -1,24 +1,60 @@
-# Virtual environment
+# ==========================================
+# FraudLens-AI - Git Ignore Configuration
+# ==========================================
+
+# Virtual environments
 .venv/
+venv/
+env/
 
-# Datasets
-data/raw/
-data/processed/
+# Raw and processed datasets
+/data/raw/
+/data/processed/
 
-# Python cache
+# Python cache and compiled files
 __pycache__/
-*.pyc
+*.py[cod]
 
-# Jupyter notebook cache
+# Jupyter notebook checkpoints
 .ipynb_checkpoints/
 
-# Trained models
+# Trained model artifacts
 *.pkl
 *.joblib
 
-# Secret keys and credentials
+# Environment variables and credentials
 .env
 .env.*
+!.env.example
+
+# Streamlit secrets
+/.streamlit/secrets.toml
 
 # Log files
 *.log
+
+# Testing and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Temporary development files
+*.bak
+*.tmp
+*.temp
+
+# Temporary dashboard previews
+/dashboard/preview.py
+/dashboard/charts_preview.py
+
+# IDE configuration files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Generated reports - private until reviewed
+/reports/
