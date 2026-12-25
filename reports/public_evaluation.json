@@ -1,0 +1,58 @@
+{
+  "model_bundle_sha256": "bf220950346f34c045793d66fe11c24b8655bdf4a2fa010d7a1c730c8ceef448",
+  "model_name": "Random Forest",
+  "model_version": "1.0.0",
+  "decision_threshold": 0.23978332939253544,
+  "effective_threshold": 0.23978332939153543,
+  "score_tolerance": 1e-12,
+  "test_evaluated": true,
+  "model_retrained": false,
+  "threshold_changed": false,
+  "model_artifact_modified": false,
+  "test_metrics": {
+    "accuracy": 0.9993655865974295,
+    "precision": 0.8235294117647058,
+    "recall": 0.7887323943661971,
+    "f1_score": 0.8057553956834532,
+    "f2_score": 0.7954545454545454,
+    "roc_auc": 0.9650237614729992,
+    "average_precision": 0.7736981866665033,
+    "specificity": 0.9997175673131237,
+    "balanced_accuracy": 0.8942249808396604,
+    "false_positive_rate": 0.0002824326868762945,
+    "false_negative_rate": 0.2112676056338028,
+    "alert_rate": 0.0015977819027702719,
+    "true_negatives": 42476,
+    "false_positives": 12,
+    "false_negatives": 15,
+    "true_positives": 56,
+    "test_samples": 42559
+  },
+  "validation_metrics": {
+    "accuracy": 0.9995535609389319,
+    "precision": 0.9193548387096774,
+    "recall": 0.8028169014084507,
+    "f1_score": 0.8571428571428571,
+    "f2_score": 0.8236994219653179,
+    "roc_auc": 0.9720640260315423,
+    "average_precision": 0.8207427291257997
+  },
+  "confidence_intervals": {
+    "confidence_level": 0.95,
+    "precision": {
+      "lower": 0.7163955959225665,
+      "upper": 0.8960641275056231
+    },
+    "recall": {
+      "lower": 0.6802502178379416,
+      "upper": 0.8675744858230089
+    }
+  },
+  "public_amount_analysis": {
+    "total_fraud_amount": 9240.67,
+    "detected_fraud_amount": 6001.87,
+    "missed_fraud_amount": 3238.8,
+    "false_alert_amount": 1555.18,
+    "fraud_amount_detection_rate": 0.6495059340935235
+  }
+}

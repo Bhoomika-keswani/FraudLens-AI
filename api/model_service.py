@@ -7,6 +7,7 @@
 
 import hashlib
 import json
+from deployment_support import cloud_mode
 import time
 
 from pathlib import Path
@@ -39,7 +40,7 @@ MODEL_BUNDLE_PATH = (
 )
 
 EVALUATION_PATH = (
-    REPORTS_DIR / "final_evaluation_results.json"
+    REPORTS_DIR / ("public_evaluation.json" if cloud_mode() else "final_evaluation_results.json")
 )
 
 

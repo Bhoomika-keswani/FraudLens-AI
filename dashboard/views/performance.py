@@ -5,6 +5,7 @@ Model Performance Dashboard
 """
 
 import json
+from deployment_support import cloud_mode, verify_public_curves
 import math
 
 import numpy as np
@@ -62,7 +63,7 @@ METRIC_LABELS = {
 }
 
 EVALUATION_PATH = (
-    REPORTS_DIR / "final_evaluation_results.json"
+    REPORTS_DIR / ("public_evaluation.json" if cloud_mode() else "final_evaluation_results.json")
 )
 
 PREDICTIONS_PATH = (
@@ -104,6 +105,10 @@ def load_evaluation_report():
 
 
 def load_test_predictions():
+
+    if cloud_mode():
+        with (REPORTS_DIR / "public_performance_curves.json").open("r", encoding="utf-8") as file:
+            return json.load(file)
 
     if not PREDICTIONS_PATH.is_file():
 
@@ -344,6 +349,9 @@ def validate_evaluation_artifacts(
                 f"Evaluation report mismatch: {field}"
             )
 
+    if isinstance(predictions, dict):
+        return verify_public_curves(predictions, metrics, report)
+
     if len(predictions) != metrics["test_samples"]:
 
         raise ValueError(
@@ -491,14 +499,12 @@ def apply_chart_layout(
 
 def create_roc_chart(predictions, metrics):
 
-    actual = predictions["Actual_Class"]
-
-    scores = predictions["Fraud_Score"]
-
-    fpr, tpr, _ = roc_curve(
-        actual,
-        scores,
-    )
+    if isinstance(predictions, dict):
+        fpr, tpr = predictions["roc"]["fpr"], predictions["roc"]["tpr"]
+    else:
+        actual = predictions["Actual_Class"]
+        scores = predictions["Fraud_Score"]
+        fpr, tpr, _ = roc_curve(actual, scores)
 
     figure = go.Figure()
 
@@ -562,16 +568,14 @@ def create_roc_chart(predictions, metrics):
 
 def create_pr_chart(predictions, metrics):
 
-    actual = predictions["Actual_Class"]
-
-    scores = predictions["Fraud_Score"]
-
-    precision, recall, _ = precision_recall_curve(
-        actual,
-        scores,
-    )
-
-    prevalence = float(actual.mean())
+    if isinstance(predictions, dict):
+        precision, recall = predictions["pr"]["precision"], predictions["pr"]["recall"]
+        prevalence = predictions["prevalence"]
+    else:
+        actual = predictions["Actual_Class"]
+        scores = predictions["Fraud_Score"]
+        precision, recall, _ = precision_recall_curve(actual, scores)
+        prevalence = float(actual.mean())
 
     figure = go.Figure()
 
@@ -868,6 +872,9 @@ def render_error_rates(metrics):
 # ============================================================
 
 def render_performance_charts(metrics, predictions):
+
+    if isinstance(predictions, dict):
+        st.caption("Cloud demo: curves use sampled aggregate plot points; displayed official metrics and operating point remain exact. Individual test predictions are not distributed.")
 
     render_section_header(
         "Model Performance Visualization",

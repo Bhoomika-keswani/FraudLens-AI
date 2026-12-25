@@ -6,6 +6,7 @@
 # ==================================================
 
 import json
+from deployment_support import cloud_mode, verify_public_evaluation
 
 import numpy as np
 import pandas as pd
@@ -29,11 +30,11 @@ from api.schemas import (
 # ==================================================
 
 EVALUATION_PATH = (
-    REPORTS_DIR / "final_evaluation_results.json"
+    REPORTS_DIR / ("public_evaluation.json" if cloud_mode() else "final_evaluation_results.json")
 )
 
 SHAP_DASHBOARD_PATH = (
-    REPORTS_DIR / "shap_dashboard_data.json"
+    REPORTS_DIR / ("shap_public_metadata.json" if cloud_mode() else "shap_dashboard_data.json")
 )
 
 TEST_PREDICTIONS_PATH = (
@@ -41,7 +42,7 @@ TEST_PREDICTIONS_PATH = (
 )
 
 SHAP_IMPORTANCE_PATH = (
-    REPORTS_DIR / "shap_global_importance.csv"
+    REPORTS_DIR / ("shap_public_importance.csv" if cloud_mode() else "shap_global_importance.csv")
 )
 
 
@@ -115,9 +116,8 @@ class AnalyticsService:
             SHAP_DASHBOARD_PATH
         )
 
-        self.test_predictions = pd.read_csv(
-            TEST_PREDICTIONS_PATH
-        )
+        if not cloud_mode():
+            self.test_predictions = pd.read_csv(TEST_PREDICTIONS_PATH)
 
         self.shap_importance = pd.read_csv(
             SHAP_IMPORTANCE_PATH
@@ -125,7 +125,7 @@ class AnalyticsService:
 
         print("Evaluation report loaded!")
         print("SHAP dashboard report loaded!")
-        print("Official test predictions loaded!")
+        print("Aggregate evaluation loaded!" if cloud_mode() else "Official test predictions loaded!")
         print("Global SHAP importance loaded!")
 
         self.verify_reports()
@@ -134,7 +134,7 @@ class AnalyticsService:
 
         print(
             "Total test transactions:",
-            len(self.test_predictions)
+            int(self.evaluation["test_metrics"]["test_samples"])
         )
 
         print(
@@ -226,7 +226,11 @@ class AnalyticsService:
                     "Report effective threshold mismatch."
                 )
 
-        self.verify_test_predictions()
+        if cloud_mode():
+            verify_public_evaluation(self.evaluation)
+            print("Aggregate counts and financial metrics: VERIFIED")
+        else:
+            self.verify_test_predictions()
         self.verify_shap_importance()
 
         print("Report consistency: VERIFIED")
@@ -671,6 +675,9 @@ class AnalyticsService:
     # ==============================================
 
     def get_amount_analysis(self):
+
+        if cloud_mode():
+            return dict(self.evaluation["public_amount_analysis"])
 
         dataframe = self.test_predictions
 

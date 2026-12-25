@@ -1,0 +1,11 @@
+{
+  "model_bundle_sha256": "bf220950346f34c045793d66fe11c24b8655bdf4a2fa010d7a1c730c8ceef448",
+  "model_name": "Random Forest",
+  "model_version": "1.0.0",
+  "decision_threshold": 0.23978332939253544,
+  "effective_threshold": 0.23978332939153543,
+  "score_tolerance": 1e-12,
+  "explainer_type": "TreeExplainer",
+  "global_sample_source": "Validation",
+  "global_sample_size": 1000
+}
