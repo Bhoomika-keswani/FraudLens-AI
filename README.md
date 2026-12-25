@@ -531,3 +531,8 @@ It is not intended to replace professional fraud investigation, banking security
 - Professional Documentation: In Progress
 - Public Repository Preparation: In Progress
 - Cloud Deployment: Planned
+
+
+## Live Demo
+
+[Launch FraudLens-AI Dashboard](https://fraudlens-ai-mqcqbsshbjss5gqpud7syo.streamlit.app/)
