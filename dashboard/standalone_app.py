@@ -1,4 +1,4 @@
-﻿import os
+import os
 import sys
 import time
 import threading
@@ -81,3 +81,14 @@ else:
             "__file__": str(app_path)
         }
     )
+
+
+    # CLOUD_HEADER_SPACING
+    st.html("""
+    <style>
+        [data-testid="stMain"] [data-testid="stMainBlockContainer"],
+        [data-testid="stMain"] .block-container {
+            padding-top: 5.75rem !important;
+        }
+    </style>
+    """)
