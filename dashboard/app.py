@@ -1,3 +1,4 @@
+
 """
 FraudLens-AI
 Main Streamlit Dashboard Application
@@ -26,24 +27,26 @@ from dashboard.components import (
     render_sidebar_brand,
     render_footer,
     render_empty_state,
+    render_backend_status,
+)
+
+from dashboard.api_client import (
+    FraudLensAPIClient,
+    APIClientError,
 )
 
 from dashboard.views.overview import render_overview
-
 from dashboard.views.prediction import render_prediction
-
 from dashboard.views.batch_analysis import render_batch_analysis
-
 from dashboard.views.explainability import render_explainability
-
 from dashboard.views.analytics import render_analytics
-
 from dashboard.views.performance import render_performance
-
 from dashboard.views.about import render_about
 
 
+# ============================================================
 # PAGE CONFIGURATION
+# ============================================================
 
 st.set_page_config(
     page_title=APP_TITLE,
@@ -55,13 +58,61 @@ st.set_page_config(
 apply_global_styles()
 
 
+# ============================================================
+# COMPACT SIDEBAR STYLING
+# ============================================================
+
+st.html("""
+<style>
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.35rem !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 0.5rem !important;
+}
+
+[data-testid="stSidebar"] hr {
+    margin-top: 0.3rem !important;
+    margin-bottom: 0.3rem !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    margin-bottom: 0.25rem !important;
+}
+
+</style>
+""")
+
+
+# ============================================================
 # SIDEBAR
+# ============================================================
 
 with st.sidebar:
 
     render_sidebar_brand()
 
+    # Dynamic backend health status
+
+    try:
+        with FraudLensAPIClient() as client:
+            health = client.get_health()
+
+        render_backend_status(health)
+
+    except APIClientError:
+        render_backend_status(None)
+
     st.divider()
+
+    # Dashboard navigation
 
     selected_page = st.radio(
         "Navigation",
@@ -75,11 +126,12 @@ with st.sidebar:
     st.divider()
 
     st.caption("FraudLens-AI | Version 1.0.0")
-
     st.caption("Machine Learning & Explainable AI")
 
 
+# ============================================================
 # PAGE ROUTING
+# ============================================================
 
 if selected_page == "Overview":
 
@@ -118,6 +170,8 @@ else:
     )
 
 
+# ============================================================
 # FOOTER
+# ============================================================
 
 render_footer()
