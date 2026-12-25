@@ -42,6 +42,9 @@ from dashboard.views.explainability import render_explainability
 from dashboard.views.analytics import render_analytics
 from dashboard.views.performance import render_performance
 from dashboard.views.about import render_about
+from dashboard.views.live_monitor import render_live_monitor
+
+NAVIGATION_ITEMS = {**NAVIGATION_ITEMS, "Live Fraud Monitoring": "\U0001f4e1"}
 
 
 # ============================================================
@@ -160,6 +163,10 @@ elif selected_page == "Model Performance":
 elif selected_page == "About Project":
 
     render_about()
+
+elif selected_page == "Live Fraud Monitoring":
+
+    render_live_monitor()
 
 else:
 
